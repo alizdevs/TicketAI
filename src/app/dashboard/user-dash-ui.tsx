@@ -28,6 +28,7 @@ import kyInstance from "@/lib/ky"
 import { useQuery } from "@tanstack/react-query"
 import CustomersTableSkeleton from "@/components/cus-ske"
 import type { $Enums } from "@prisma/client"
+import { ModeToggle } from "@/components/mode-toggle"
 
 
 // Types for user data and tickets
@@ -172,7 +173,7 @@ export default function UserDashboard() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
+      <div className="min-h-screen bg-muted/30 p-6">
         <div className="max-w-6xl mx-auto text-center py-12">
           <p className="text-red-600 mb-4">Failed to load your tickets.</p>
           <Button variant="outline" onClick={() => refetch()}>
@@ -218,7 +219,7 @@ export default function UserDashboard() {
 
   const getPriorityBadge = (priority: Priority) => {
     const variants = {
-      LOW: "text-gray-600 border-gray-600",
+      LOW: "text-muted-foreground border-muted-foreground",
       MEDIUM: "text-blue-600 border-blue-600",
       HIGH: "text-orange-600 border-orange-600",
       URGENT: "text-red-600 border-red-600",
@@ -258,49 +259,52 @@ export default function UserDashboard() {
   } //
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-muted/30 p-6">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">My Tickets</h1>
-          <p className="text-gray-600 mt-2">Submit requests and track their progress</p>
+        <div className="mb-8 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-foreground">My Tickets</h1>
+            <p className="text-muted-foreground mt-2">Submit requests and track their progress</p>
+          </div>
+          <ModeToggle />
         </div>
 
         {/* Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">Total Tickets</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">Total Tickets</CardTitle>
               <Ticket className="h-4 w-4 text-blue-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{userStats.totalTickets}</div>
-              <p className="text-xs text-gray-500 mt-1">All time</p>
+              <p className="text-xs text-muted-foreground mt-1">All time</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">Pending</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">Pending</CardTitle>
               <Clock className="h-4 w-4 text-yellow-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{userStats.pendingTickets}</div>
-              <p className="text-xs text-gray-500 mt-1">Waiting for assignment</p>
+              <p className="text-xs text-muted-foreground mt-1">Waiting for assignment</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">Resolved</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">Resolved</CardTitle>
               <CheckCircle className="h-4 w-4 text-green-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{userStats.resolvedTickets}</div>
-              <p className="text-xs text-gray-500 mt-1">Successfully completed</p>
+              <p className="text-xs text-muted-foreground mt-1">Successfully completed</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">Success Rate</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">Success Rate</CardTitle>
               <TrendingUp className="h-4 w-4 text-purple-600" />
             </CardHeader>
             <CardContent>
@@ -310,7 +314,7 @@ export default function UserDashboard() {
                   : 0}
                 %
               </div>
-              <p className="text-xs text-gray-500 mt-1">Resolution rate</p>
+              <p className="text-xs text-muted-foreground mt-1">Resolution rate</p>
             </CardContent>
           </Card>
         </div>
@@ -385,7 +389,7 @@ export default function UserDashboard() {
 
           {/* Status Filter */}
           <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4 text-gray-500" />
+            <Filter className="w-4 h-4 text-muted-foreground" />
             <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Filter by status" />
@@ -432,10 +436,10 @@ export default function UserDashboard() {
                 </TableHeader>
                 <TableBody>
                   {filteredTickets.map((ticket) => (
-                    <TableRow key={ticket.id} className="hover:bg-gray-50">
+                    <TableRow key={ticket.id} className="hover:bg-muted/50">
                       <TableCell>
                         <div className="font-medium">{ticket.title}</div>
-                        <div className="text-sm text-gray-500 max-w-xs truncate">{ticket.description}</div>
+                        <div className="text-sm text-muted-foreground max-w-xs truncate">{ticket.description}</div>
                       </TableCell>
                       <TableCell>{getStatusBadge(ticket.status)}</TableCell>
                       <TableCell>{getPriorityBadge(ticket.priority)}</TableCell>
@@ -444,7 +448,7 @@ export default function UserDashboard() {
                       </TableCell>
                       <TableCell>
                         <div className="text-sm">{new Date(ticket.createdAt).toLocaleDateString()}</div>
-                        <div className="text-xs text-gray-500">{new Date(ticket.createdAt).toLocaleTimeString()}</div>
+                        <div className="text-xs text-muted-foreground">{new Date(ticket.createdAt).toLocaleTimeString()}</div>
                       </TableCell>
                       <TableCell>
                         {ticket.assignedToId ? (
@@ -452,7 +456,7 @@ export default function UserDashboard() {
                             Assigned
                           </Badge>
                         ) : (
-                          <Badge variant="outline" className="text-gray-500">
+                          <Badge variant="outline" className="text-muted-foreground">
                             Not assigned
                           </Badge>
                         )}
@@ -469,11 +473,11 @@ export default function UserDashboard() {
               </Table>
             ) : (
               <div className="text-center py-12">
-                <Ticket className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+                <Ticket className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                 {statusFilter === "ALL" ? (
                   <>
-                    <p className="text-gray-500 mb-2">No tickets submitted yet</p>
-                    <p className="text-sm text-gray-400 mb-4">Submit your first ticket to get started</p>
+                    <p className="text-muted-foreground mb-2">No tickets submitted yet</p>
+                    <p className="text-sm text-muted-foreground mb-4">Submit your first ticket to get started</p>
                     <Button onClick={() => setIsCreateModalOpen(true)}>
                       <Plus className="w-4 h-4 mr-2" />
                       Submit New Ticket
@@ -481,8 +485,8 @@ export default function UserDashboard() {
                   </>
                 ) : (
                   <>
-                    <p className="text-gray-500 mb-2">No {getFilterLabel(statusFilter).toLowerCase()} tickets found</p>
-                    <p className="text-sm text-gray-400 mb-4">
+                    <p className="text-muted-foreground mb-2">No {getFilterLabel(statusFilter).toLowerCase()} tickets found</p>
+                    <p className="text-sm text-muted-foreground mb-4">
                       Try selecting a different filter or submit a new ticket
                     </p>
                     <div className="flex gap-2 justify-center">
@@ -525,31 +529,31 @@ export default function UserDashboard() {
                   </div>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <Label className="text-gray-600">Submitted on</Label>
+                      <Label className="text-muted-foreground">Submitted on</Label>
                       <div className="font-medium">{new Date(selectedTicket.createdAt).toLocaleDateString()}</div>
-                      <div className="text-gray-500">{new Date(selectedTicket.createdAt).toLocaleTimeString()}</div>
+                      <div className="text-muted-foreground">{new Date(selectedTicket.createdAt).toLocaleTimeString()}</div>
                     </div>
                     <div>
-                      <Label className="text-gray-600">Last updated</Label>
+                      <Label className="text-muted-foreground">Last updated</Label>
                       <div className="font-medium">{new Date(selectedTicket.updatedAt).toLocaleDateString()}</div>
-                      <div className="text-gray-500">{new Date(selectedTicket.updatedAt).toLocaleTimeString()}</div>
+                      <div className="text-muted-foreground">{new Date(selectedTicket.updatedAt).toLocaleTimeString()}</div>
                     </div>
                   </div>
                   <div>
-                    <Label className="text-gray-600">Description</Label>
-                    <div className="mt-1 p-3 bg-gray-50 rounded-md text-sm">{selectedTicket.description}</div>
+                    <Label className="text-muted-foreground">Description</Label>
+                    <div className="mt-1 p-3 bg-muted/30 rounded-md text-sm">{selectedTicket.description}</div>
                   </div>
                   {selectedTicket.assignedToId && (
                     <div>
-                      <Label className="text-gray-600">Assigned to</Label>
+                      <Label className="text-muted-foreground">Assigned to</Label>
                       <div className="mt-1 p-3 bg-blue-50 rounded-md">
-                        <div className="text-sm text-gray-600">Name: {selectedTicket.assignedToName}</div>
+                        <div className="text-sm text-muted-foreground">Name: {selectedTicket.assignedToName}</div>
                       </div>
                     </div>
                   )}
                   {selectedTicket.resolutionNote && (
                     <div>
-                      <Label className="text-gray-600 flex items-center gap-1">
+                      <Label className="text-muted-foreground flex items-center gap-1">
                         <CheckCircle className="w-4 h-4 text-green-600" />
                         Resolution
                       </Label>
@@ -560,7 +564,7 @@ export default function UserDashboard() {
                   )}
                   {selectedTicket.rejectionReason && (
                     <div>
-                      <Label className="text-gray-600 flex items-center gap-1">
+                      <Label className="text-muted-foreground flex items-center gap-1">
                         <AlertCircle className="w-4 h-4 text-red-600" />
                         Rejection Reason
                       </Label>

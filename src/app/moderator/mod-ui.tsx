@@ -16,6 +16,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import kyInstance from "@/lib/ky"
 import { useUpdateTicketStatus } from "./use-mutation"
 import type { AssignedTicket } from "@/lib/types"
+import { ModeToggle } from "@/components/mode-toggle"
 
 // Types based on the provided AssignedTicket
 export type assignedTicketsProps = {
@@ -126,7 +127,7 @@ export default function ModeratorDashboard() {
 
   const getPriorityBadge = (priority: "LOW" | "MEDIUM" | "HIGH" | "URGENT") => {
     const variants = {
-      LOW: "text-gray-600 border-gray-600",
+      LOW: "text-muted-foreground border-muted-foreground",
       MEDIUM: "text-blue-600 border-blue-600",
       HIGH: "text-orange-600 border-orange-600",
       URGENT: "text-red-600 border-red-600",
@@ -183,7 +184,7 @@ export default function ModeratorDashboard() {
   if (error) {
     console.error("Error fetching assigned tickets:", error)
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
+      <div className="min-h-screen bg-muted/30 p-6">
         <div className="max-w-7xl mx-auto text-center py-12">
           <p className="text-red-600 mb-4">Failed to load assigned tickets.</p>
           <Button variant="outline" onClick={() => queryClient.invalidateQueries({ queryKey: ["assignedTickets"] })}>
@@ -195,12 +196,15 @@ export default function ModeratorDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-muted/30 p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Moderator Dashboard</h1>
-          <p className="text-gray-600 mt-2">Manage your assigned tickets and help resolve user requests</p>
+        <div className="mb-8 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-foreground">Moderator Dashboard</h1>
+            <p className="text-muted-foreground mt-2">Manage your assigned tickets and help resolve user requests</p>
+          </div>
+          <ModeToggle />
         </div>
 
         {/* Filters */}
@@ -294,46 +298,46 @@ export default function ModeratorDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
                 {hasActiveFilters ? "Filtered" : "Assigned"} Tickets
               </CardTitle>
               <Ticket className="h-4 w-4 text-blue-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{moderatorStats.totalAssigned}</div>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 {hasActiveFilters ? "Matching filters" : "Currently assigned to you"}
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">In Progress</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">In Progress</CardTitle>
               <Loader2 className="h-4 w-4 text-orange-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{moderatorStats.inProgress}</div>
-              <p className="text-xs text-gray-500 mt-1">Active tickets</p>
+              <p className="text-xs text-muted-foreground mt-1">Active tickets</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">Resolved</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">Resolved</CardTitle>
               <CheckCircle className="h-4 w-4 text-green-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{moderatorStats.resolved}</div>
-              <p className="text-xs text-gray-500 mt-1">Total resolved</p>
+              <p className="text-xs text-muted-foreground mt-1">Total resolved</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">Completion Rate</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">Completion Rate</CardTitle>
               <TrendingUp className="h-4 w-4 text-purple-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{moderatorStats.completionRate}%</div>
-              <p className="text-xs text-gray-500 mt-1">Success rate</p>
+              <p className="text-xs text-muted-foreground mt-1">Success rate</p>
             </CardContent>
           </Card>
         </div>
@@ -363,15 +367,15 @@ export default function ModeratorDashboard() {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium">Tickets Resolved</span>
-                      <span className="text-sm text-gray-600">{moderatorStats.resolved}</span>
+                      <span className="text-sm text-muted-foreground">{moderatorStats.resolved}</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium">Tickets Rejected</span>
-                      <span className="text-sm text-gray-600">{moderatorStats.rejected}</span>
+                      <span className="text-sm text-muted-foreground">{moderatorStats.rejected}</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium">Pending Tickets</span>
-                      <span className="text-sm text-gray-600">{moderatorStats.pending}</span>
+                      <span className="text-sm text-muted-foreground">{moderatorStats.pending}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -453,10 +457,10 @@ export default function ModeratorDashboard() {
                     </TableHeader>
                     <TableBody>
                       {filteredTickets.map((ticket) => (
-                        <TableRow key={ticket.id} className="hover:bg-gray-50">
+                        <TableRow key={ticket.id} className="hover:bg-muted/50">
                           <TableCell>
                             <div className="font-medium">{ticket.title}</div>
-                            <div className="text-sm text-gray-500 truncate max-w-xs">{ticket.description}</div>
+                            <div className="text-sm text-muted-foreground truncate max-w-xs">{ticket.description}</div>
                           </TableCell>
                           <TableCell>{getStatusBadge(ticket.status)}</TableCell>
                           <TableCell>{getPriorityBadge(ticket.priority)}</TableCell>
@@ -464,7 +468,7 @@ export default function ModeratorDashboard() {
                             <Badge variant="outline">{ticket.category || "General"}</Badge>
                           </TableCell>
                           <TableCell>
-                            <div className="text-sm text-gray-500">
+                            <div className="text-sm text-muted-foreground">
                               {new Date(ticket.createdAt).toLocaleDateString()}
                             </div>
                           </TableCell>
@@ -480,11 +484,11 @@ export default function ModeratorDashboard() {
                   </Table>
                 ) : (
                   <div className="text-center py-8">
-                    <Ticket className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+                    <Ticket className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                     {hasActiveFilters ? (
                       <>
-                        <p className="text-gray-500">No tickets match your filters</p>
-                        <p className="text-sm text-gray-400 mb-4">Try adjusting your filter criteria</p>
+                        <p className="text-muted-foreground">No tickets match your filters</p>
+                        <p className="text-sm text-muted-foreground mb-4">Try adjusting your filter criteria</p>
                         <Button variant="outline" onClick={resetFilters}>
                           <RotateCcw className="w-4 h-4 mr-2" />
                           Reset Filters
@@ -492,8 +496,8 @@ export default function ModeratorDashboard() {
                       </>
                     ) : (
                       <>
-                        <p className="text-gray-500">No tickets assigned</p>
-                        <p className="text-sm text-gray-400">You don&apos;t have any assigned tickets yet.</p>
+                        <p className="text-muted-foreground">No tickets assigned</p>
+                        <p className="text-sm text-muted-foreground">You don&apos;t have any assigned tickets yet.</p>
                       </>
                     )}
                   </div>
@@ -535,17 +539,17 @@ export default function ModeratorDashboard() {
                     </TableHeader>
                     <TableBody>
                       {pendingTickets.map((ticket) => (
-                        <TableRow key={ticket.id} className="hover:bg-gray-50">
+                        <TableRow key={ticket.id} className="hover:bg-muted/50">
                           <TableCell>
                             <div className="font-medium">{ticket.title}</div>
-                            <div className="text-sm text-gray-500 truncate max-w-xs">{ticket.description}</div>
+                            <div className="text-sm text-muted-foreground truncate max-w-xs">{ticket.description}</div>
                           </TableCell>
                           <TableCell>{getPriorityBadge(ticket.priority)}</TableCell>
                           <TableCell>
                             <Badge variant="outline">{ticket.category || "General"}</Badge>
                           </TableCell>
                           <TableCell>
-                            <div className="text-sm text-gray-500">
+                            <div className="text-sm text-muted-foreground">
                               {new Date(ticket.createdAt).toLocaleDateString()}
                             </div>
                           </TableCell>
@@ -580,11 +584,11 @@ export default function ModeratorDashboard() {
                   </Table>
                 ) : (
                   <div className="text-center py-8">
-                    <Clock className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+                    <Clock className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                     {hasActiveFilters ? (
                       <>
-                        <p className="text-gray-500">No pending tickets match your filters</p>
-                        <p className="text-sm text-gray-400 mb-4">Try adjusting your filter criteria</p>
+                        <p className="text-muted-foreground">No pending tickets match your filters</p>
+                        <p className="text-sm text-muted-foreground mb-4">Try adjusting your filter criteria</p>
                         <Button variant="outline" onClick={resetFilters}>
                           <RotateCcw className="w-4 h-4 mr-2" />
                           Reset Filters
@@ -592,8 +596,8 @@ export default function ModeratorDashboard() {
                       </>
                     ) : (
                       <>
-                        <p className="text-gray-500">No pending tickets</p>
-                        <p className="text-sm text-gray-400">Great job! You&apos;re all caught up.</p>
+                        <p className="text-muted-foreground">No pending tickets</p>
+                        <p className="text-sm text-muted-foreground">Great job! You&apos;re all caught up.</p>
                       </>
                     )}
                   </div>
@@ -635,17 +639,17 @@ export default function ModeratorDashboard() {
                     </TableHeader>
                     <TableBody>
                       {inProgressTickets.map((ticket) => (
-                        <TableRow key={ticket.id} className="hover:bg-gray-50">
+                        <TableRow key={ticket.id} className="hover:bg-muted/50">
                           <TableCell>
                             <div className="font-medium">{ticket.title}</div>
-                            <div className="text-sm text-gray-500 truncate max-w-xs">{ticket.description}</div>
+                            <div className="text-sm text-muted-foreground truncate max-w-xs">{ticket.description}</div>
                           </TableCell>
                           <TableCell>{getPriorityBadge(ticket.priority)}</TableCell>
                           <TableCell>
                             <Badge variant="outline">{ticket.category || "General"}</Badge>
                           </TableCell>
                           <TableCell>
-                            <div className="text-sm text-gray-500">
+                            <div className="text-sm text-muted-foreground">
                               {new Date(ticket.updatedAt).toLocaleDateString()}
                             </div>
                           </TableCell>
@@ -675,11 +679,11 @@ export default function ModeratorDashboard() {
                   </Table>
                 ) : (
                   <div className="text-center py-8">
-                    <Loader2 className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+                    <Loader2 className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                     {hasActiveFilters ? (
                       <>
-                        <p className="text-gray-500">No in-progress tickets match your filters</p>
-                        <p className="text-sm text-gray-400 mb-4">Try adjusting your filter criteria</p>
+                        <p className="text-muted-foreground">No in-progress tickets match your filters</p>
+                        <p className="text-sm text-muted-foreground mb-4">Try adjusting your filter criteria</p>
                         <Button variant="outline" onClick={resetFilters}>
                           <RotateCcw className="w-4 h-4 mr-2" />
                           Reset Filters
@@ -687,8 +691,8 @@ export default function ModeratorDashboard() {
                       </>
                     ) : (
                       <>
-                        <p className="text-gray-500">No tickets in progress</p>
-                        <p className="text-sm text-gray-400">Start working on pending tickets to see them here.</p>
+                        <p className="text-muted-foreground">No tickets in progress</p>
+                        <p className="text-sm text-muted-foreground">Start working on pending tickets to see them here.</p>
                       </>
                     )}
                   </div>
@@ -727,22 +731,22 @@ export default function ModeratorDashboard() {
                   </div>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <Label className="text-gray-600">Created by</Label>
+                      <Label className="text-muted-foreground">Created by</Label>
                       <div className="font-medium">Name: {selectedTicket.createdByName}</div>
                     </div>
                     <div>
-                      <Label className="text-gray-600">Created on</Label>
+                      <Label className="text-muted-foreground">Created on</Label>
                       <div className="font-medium">{new Date(selectedTicket.createdAt).toLocaleDateString()}</div>
-                      <div className="text-gray-500">{new Date(selectedTicket.createdAt).toLocaleTimeString()}</div>
+                      <div className="text-muted-foreground">{new Date(selectedTicket.createdAt).toLocaleTimeString()}</div>
                     </div>
                   </div>
                   <div>
-                    <Label className="text-gray-600">Description</Label>
-                    <div className="mt-1 p-3 bg-gray-50 rounded-md text-sm">{selectedTicket.description}</div>
+                    <Label className="text-muted-foreground">Description</Label>
+                    <div className="mt-1 p-3 bg-muted/30 rounded-md text-sm">{selectedTicket.description}</div>
                   </div>
                   {selectedTicket.relatedSkills.length > 0 && (
                     <div>
-                      <Label className="text-gray-600">Related Skills</Label>
+                      <Label className="text-muted-foreground">Related Skills</Label>
                       <div className="flex flex-wrap gap-2 mt-2">
                         {selectedTicket.relatedSkills.map((skill, index) => (
                           <Badge key={index} variant="secondary">
@@ -754,8 +758,8 @@ export default function ModeratorDashboard() {
                   )}
                   {selectedTicket.notes && (
                     <div>
-                      <Label className="text-gray-600">Notes</Label>
-                      <div className="mt-1 p-3 bg-gray-50 rounded-md text-sm">{selectedTicket.notes}</div>
+                      <Label className="text-muted-foreground">Notes</Label>
+                      <div className="mt-1 p-3 bg-muted/30 rounded-md text-sm">{selectedTicket.notes}</div>
                     </div>
                   )}
                 </div>
@@ -813,7 +817,7 @@ export default function ModeratorDashboard() {
                   {/* Show message for completed tickets */}
                   {(selectedTicket.status === "RESOLVED" || selectedTicket.status === "REJECTED") && (
                     <div className="text-center py-4">
-                      <div className="inline-flex items-center gap-2 text-gray-600">
+                      <div className="inline-flex items-center gap-2 text-muted-foreground">
                         {selectedTicket.status === "RESOLVED" ? (
                           <>
                             <CheckCircle className="w-5 h-5 text-green-600" />

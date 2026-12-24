@@ -204,15 +204,15 @@ const OnboardingForm = ({ userEmail }: OnboardingFormProps) => {
                       htmlFor={option.value}
                       className={cn(
                         "flex flex-col items-center justify-center rounded-lg border-2 p-6 transition-all duration-200 cursor-pointer",
-                        "hover:border-gray-300 hover:bg-gray-50",
+                        "hover:border-border hover:bg-muted/50",
                         selectedRole === option.value
                           ? "border-blue-500 bg-blue-50 text-blue-700 font-medium shadow-sm"
-                          : "border-gray-200 bg-white",
+                          : "border-border bg-card",
                       )}
                     >
                       <IconComponent className="w-8 h-8 mb-2" />
                       <span className="text-lg font-medium">{option.title}</span>
-                      <span className="text-sm text-gray-500 text-center mt-1">{option.description}</span>
+                      <span className="text-sm text-muted-foreground text-center mt-1">{option.description}</span>
                     </Label>
                   </div>
                 )
@@ -235,7 +235,7 @@ const OnboardingForm = ({ userEmail }: OnboardingFormProps) => {
                         <FormItem>
                           <FormLabel>Email</FormLabel>
                           <FormControl>
-                            <Input {...field} disabled className="bg-gray-100" />
+                            <Input {...field} disabled className="bg-muted" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -290,7 +290,7 @@ const OnboardingForm = ({ userEmail }: OnboardingFormProps) => {
                         <FormItem>
                           <FormLabel>Email</FormLabel>
                           <FormControl>
-                            <Input {...field} disabled className="bg-gray-100" />
+                            <Input {...field} disabled className="bg-muted" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -345,7 +345,7 @@ const OnboardingForm = ({ userEmail }: OnboardingFormProps) => {
                         <FormItem>
                           <FormLabel>Email</FormLabel>
                           <FormControl>
-                            <Input {...field} disabled className="bg-gray-100" />
+                            <Input {...field} disabled className="bg-muted" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
