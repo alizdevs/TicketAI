@@ -46,6 +46,7 @@ import { getRoleBadge, getStatusBadge, getPriorityBadge } from "@/lib/adminFun"
 import { useQueryClient } from "@tanstack/react-query";
 import { useUser } from "@clerk/nextjs"
 import { deleteTicket, deleteUser } from "./action"
+import { ModeToggle } from "@/components/mode-toggle"
 
 
 
@@ -276,13 +277,13 @@ const  handleDeleteTicket = async (ticketId: string) => {
   // Error state
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
+      <div className="min-h-screen bg-muted/30 p-6">
         <div className="max-w-4xl mx-auto">
           <Card className="text-center py-12">
             <CardContent>
               <XCircle className="w-16 h-16 text-red-300 mx-auto mb-4" />
-              <h2 className="text-xl font-semibold text-gray-900 mb-2">Failed to Load Data</h2>
-              <p className="text-gray-600 mb-4">There was an error loading the company data.</p>
+              <h2 className="text-xl font-semibold text-foreground mb-2">Failed to Load Data</h2>
+              <p className="text-muted-foreground mb-4">There was an error loading the company data.</p>
               <Button onClick={() => window.location.reload()}>Try Again</Button>
             </CardContent>
           </Card>
@@ -301,71 +302,74 @@ const  handleDeleteTicket = async (ticketId: string) => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-muted/30 p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Company Dashboard</h1>
-            <p className="text-gray-600 mt-2">
+            <h1 className="text-3xl font-bold text-foreground">Company Dashboard</h1>
+            <p className="text-muted-foreground mt-2">
               Manage your company users, moderators, and tickets - {data._count?.users || 0} users,{" "}
               {data._count?.tickets || 0} tickets
             </p>
           </div>
-          <Button asChild className="shrink-0 gap-2">
-            <Link href="/admin/ai">
-              <Sparkles className="h-4 w-4" />
-              Admin AI Assistant
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2 shrink-0">
+            <ModeToggle />
+            <Button asChild className="gap-2">
+              <Link href="/admin/ai">
+                <Sparkles className="h-4 w-4" />
+                Admin AI Assistant
+              </Link>
+            </Button>
+          </div>
         </div>
 
         {/* Company Stats */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
                 {hasActiveUserFilters ? "Filtered" : "Total"} Users
               </CardTitle>
               <Users className="h-4 w-4 text-blue-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{companyStats.totalUsers}</div>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 {hasActiveUserFilters ? "Matching filters" : "Company employees"}
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">Moderators</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">Moderators</CardTitle>
               <Shield className="h-4 w-4 text-purple-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{companyStats.totalModerators}</div>
-              <p className="text-xs text-gray-500 mt-1">Team moderators</p>
+              <p className="text-xs text-muted-foreground mt-1">Team moderators</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
                 {hasActiveTicketFilters ? "Filtered" : "Total"} Tickets
               </CardTitle>
               <Ticket className="h-4 w-4 text-orange-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{companyStats.totalTickets}</div>
-              <p className="text-xs text-gray-500 mt-1">{companyStats.pendingTickets} pending</p>
+              <p className="text-xs text-muted-foreground mt-1">{companyStats.pendingTickets} pending</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">Invitation Codes</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">Invitation Codes</CardTitle>
               <Key className="h-4 w-4 text-green-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{companyStats.totalCodes}</div>
-              <p className="text-xs text-gray-500 mt-1">{companyStats.usedCodes} used</p>
+              <p className="text-xs text-muted-foreground mt-1">{companyStats.usedCodes} used</p>
             </CardContent>
           </Card>
         </div>
@@ -457,11 +461,11 @@ const  handleDeleteTicket = async (ticketId: string) => {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium">Active Moderators</span>
-                      <span className="text-sm text-gray-600">{companyStats.totalModerators}</span>
+                      <span className="text-sm text-muted-foreground">{companyStats.totalModerators}</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium">Total Users</span>
-                      <span className="text-sm text-gray-600">{companyStats.totalUsers}</span>
+                      <span className="text-sm text-muted-foreground">{companyStats.totalUsers}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -490,7 +494,7 @@ const  handleDeleteTicket = async (ticketId: string) => {
                   <div>
                     <Label className="text-sm font-medium mb-2 block">Search Users</Label>
                     <div className="relative">
-                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
                       <Input
                         placeholder="Search by name or email..."
                         value={userFilters.search}
@@ -559,13 +563,13 @@ const  handleDeleteTicket = async (ticketId: string) => {
                     </TableHeader>
                     <TableBody>
                       {filteredUsers.map((user) => (
-                        <TableRow key={user.id} className="hover:bg-gray-50">
+                        <TableRow key={user.id} className="hover:bg-muted/50">
                           <TableCell>
                             <div className="flex items-center space-x-2">
-                              <Users className="h-4 w-4 text-gray-400" />
+                              <Users className="h-4 w-4 text-muted-foreground" />
                               <div>
                                 <div className="font-medium">{user.firstname || "Unknown"}</div>
-                                <div className="text-sm text-gray-500">{user.email}</div>
+                                <div className="text-sm text-muted-foreground">{user.email}</div>
                               </div>
                             </div>
                           </TableCell>
@@ -606,11 +610,11 @@ const  handleDeleteTicket = async (ticketId: string) => {
                   </Table>
                 ) : (
                   <div className="text-center py-8">
-                    <Users className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+                    <Users className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                     {hasActiveUserFilters ? (
                       <>
-                        <p className="text-gray-500 mb-2">No users match your filters</p>
-                        <p className="text-sm text-gray-400 mb-4">Try adjusting your filter criteria</p>
+                        <p className="text-muted-foreground mb-2">No users match your filters</p>
+                        <p className="text-sm text-muted-foreground mb-4">Try adjusting your filter criteria</p>
                         <Button variant="outline" onClick={resetUserFilters}>
                           <RotateCcw className="w-4 h-4 mr-2" />
                           Reset Filters
@@ -618,8 +622,8 @@ const  handleDeleteTicket = async (ticketId: string) => {
                       </>
                     ) : (
                       <>
-                        <p className="text-gray-500">No users found</p>
-                        <p className="text-sm text-gray-400">Invite team members to get started.</p>
+                        <p className="text-muted-foreground">No users found</p>
+                        <p className="text-sm text-muted-foreground">Invite team members to get started.</p>
                       </>
                     )}
                   </div>
@@ -646,7 +650,7 @@ const  handleDeleteTicket = async (ticketId: string) => {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
                   <Input
                     placeholder="Search by title or description..."
                     value={ticketFilters.search}
@@ -852,7 +856,7 @@ const  handleDeleteTicket = async (ticketId: string) => {
                     </TableHeader>
                     <TableBody>
                       {recentTickets.map((ticket) => (
-                        <TableRow key={ticket.id} className="hover:bg-gray-50">
+                        <TableRow key={ticket.id} className="hover:bg-muted/50">
                           <TableCell>
                             <Link
                               href={`/admin/${ticket.id}`}
@@ -880,7 +884,7 @@ const  handleDeleteTicket = async (ticketId: string) => {
                                 <span className="text-sm">{ticket.assignedToName}</span>
                               </div>
                             ) : (
-                              <Badge variant="outline" className="text-gray-500">
+                              <Badge variant="outline" className="text-muted-foreground">
                                 Unassigned
                               </Badge>
                             )}
@@ -902,11 +906,11 @@ const  handleDeleteTicket = async (ticketId: string) => {
                   </Table>
                 ) : (
                   <div className="text-center py-8">
-                    <Ticket className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+                    <Ticket className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                     {hasActiveTicketFilters ? (
                       <>
-                        <p className="text-gray-500 mb-2">No tickets match your filters</p>
-                        <p className="text-sm text-gray-400 mb-4">Try adjusting your filter criteria</p>
+                        <p className="text-muted-foreground mb-2">No tickets match your filters</p>
+                        <p className="text-sm text-muted-foreground mb-4">Try adjusting your filter criteria</p>
                         <Button variant="outline" onClick={resetTicketFilters}>
                           <RotateCcw className="w-4 h-4 mr-2" />
                           Reset Filters
@@ -914,8 +918,8 @@ const  handleDeleteTicket = async (ticketId: string) => {
                       </>
                     ) : (
                       <>
-                        <p className="text-gray-500">No tickets found</p>
-                        <p className="text-sm text-gray-400">Tickets will appear here when users create them.</p>
+                        <p className="text-muted-foreground">No tickets found</p>
+                        <p className="text-sm text-muted-foreground">Tickets will appear here when users create them.</p>
                       </>
                     )}
                   </div>
@@ -946,9 +950,9 @@ const  handleDeleteTicket = async (ticketId: string) => {
                   </TableHeader>
                   <TableBody>
                   {data.codes.map((code) => (
-                    <TableRow key={code.id} className="hover:bg-gray-50">
+                    <TableRow key={code.id} className="hover:bg-muted/50">
                     <TableCell>
-                      <div className="font-mono text-sm bg-gray-100 px-2 py-1 rounded">{code.code}</div>
+                      <div className="font-mono text-sm bg-muted px-2 py-1 rounded">{code.code}</div>
                     </TableCell>
                     <TableCell>
                       {code.used ? (
@@ -1003,9 +1007,9 @@ const  handleDeleteTicket = async (ticketId: string) => {
                 </Table>
                 ) : (
                 <div className="text-center py-8">
-                  <Key className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                  <p className="text-gray-500">No invitation codes found</p>
-                  <p className="text-sm text-gray-400">Create codes to invite new team members.</p>
+                  <Key className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                  <p className="text-muted-foreground">No invitation codes found</p>
+                  <p className="text-sm text-muted-foreground">Create codes to invite new team members.</p>
                 </div>
                 )}
               </InfiniteScrollContainer>
@@ -1036,31 +1040,31 @@ const  handleDeleteTicket = async (ticketId: string) => {
                   </div>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <Label className="text-gray-600">Submitted on</Label>
+                      <Label className="text-muted-foreground">Submitted on</Label>
                       <div className="font-medium">{new Date(selectedTicket.createdAt).toLocaleDateString()}</div>
-                      <div className="text-gray-500">{new Date(selectedTicket.createdAt).toLocaleTimeString()}</div>
+                      <div className="text-muted-foreground">{new Date(selectedTicket.createdAt).toLocaleTimeString()}</div>
                     </div>
                     <div>
-                      <Label className="text-gray-600">Last updated</Label>
+                      <Label className="text-muted-foreground">Last updated</Label>
                       <div className="font-medium">{new Date(selectedTicket.updatedAt).toLocaleDateString()}</div>
-                      <div className="text-gray-500">{new Date(selectedTicket.updatedAt).toLocaleTimeString()}</div>
+                      <div className="text-muted-foreground">{new Date(selectedTicket.updatedAt).toLocaleTimeString()}</div>
                     </div>
                   </div>
                   <div>
-                    <Label className="text-gray-600">Description</Label>
-                    <div className="mt-1 p-3 bg-gray-50 rounded-md text-sm">{selectedTicket.description}</div>
+                    <Label className="text-muted-foreground">Description</Label>
+                    <div className="mt-1 p-3 bg-muted/30 rounded-md text-sm">{selectedTicket.description}</div>
                   </div>
                   {selectedTicket.assignedToId && (
                     <div>
-                      <Label className="text-gray-600">Assigned to</Label>
+                      <Label className="text-muted-foreground">Assigned to</Label>
                       <div className="mt-1 p-3 bg-blue-50 rounded-md">
-                        <div className="text-sm text-gray-600">Name: {selectedTicket.assignedToName}</div>
+                        <div className="text-sm text-muted-foreground">Name: {selectedTicket.assignedToName}</div>
                       </div>
                     </div>
                   )}
                   {selectedTicket.relatedSkills && selectedTicket.relatedSkills.length > 0 && (
                     <div>
-                      <Label className="text-gray-600">Related Skills</Label>
+                      <Label className="text-muted-foreground">Related Skills</Label>
                       <div className="flex flex-wrap gap-2 mt-2">
                         {selectedTicket.relatedSkills.map((skill, index) => (
                           <Badge key={index} variant="secondary">

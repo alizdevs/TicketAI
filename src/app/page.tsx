@@ -4,19 +4,21 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Ticket, Users, Shield, BarChart3, Clock, CheckCircle } from "lucide-react"
+import { ModeToggle } from "@/components/mode-toggle"
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-background dark:to-background">
       {/* Header */}
-      <header className="border-b bg-white/80 backdrop-blur-sm">
+      <header className="border-b bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Ticket className="h-8 w-8 text-blue-600" />
-            <h1 className="text-2xl font-bold text-gray-900">TicketFlow</h1>
+            <h1 className="text-2xl font-bold text-foreground">TicketFlow</h1>
           </div>
 
           <div className="flex items-center gap-4">
+            <ModeToggle />
             <SignedOut>
               <SignInButton mode="modal" forceRedirectUrl="/dashboard">
                 <Button variant="ghost">Sign In</Button>
@@ -35,8 +37,8 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-16 text-center">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-5xl font-bold text-gray-900 mb-6">Streamline Your Support Workflow</h2>
-          <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+          <h2 className="text-5xl font-bold text-foreground mb-6">Streamline Your Support Workflow</h2>
+          <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
             Efficiently manage tickets, assign to moderators, and track progress with our comprehensive ticket
             management system.
           </p>
@@ -67,15 +69,15 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             <div className="text-center">
               <div className="text-3xl font-bold text-blue-600 mb-2">99.9%</div>
-              <div className="text-gray-600">Uptime</div>
+              <div className="text-muted-foreground">Uptime</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold text-green-600 mb-2">24/7</div>
-              <div className="text-gray-600">Support</div>
+              <div className="text-muted-foreground">Support</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold text-purple-600 mb-2">1000+</div>
-              <div className="text-gray-600">Companies</div>
+              <div className="text-muted-foreground">Companies</div>
             </div>
           </div>
         </div>
@@ -84,8 +86,8 @@ export default function HomePage() {
       {/* Features Section */}
       <section className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
-          <h3 className="text-3xl font-bold text-gray-900 mb-4">Everything You Need to Manage Tickets</h3>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <h3 className="text-3xl font-bold text-foreground mb-4">Everything You Need to Manage Tickets</h3>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             From ticket creation to resolution, our platform provides all the tools your team needs.
           </p>
         </div>
@@ -166,11 +168,11 @@ export default function HomePage() {
       </section>
 
       {/* Roles Section */}
-      <section className="bg-white py-16">
+      <section className="bg-background py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">Built for Every Role</h3>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <h3 className="text-3xl font-bold text-foreground mb-4">Built for Every Role</h3>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Whether you&apos;re submitting tickets, moderating requests, or managing the entire system.
             </p>
           </div>
@@ -187,7 +189,7 @@ export default function HomePage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="text-sm text-gray-600 space-y-2">
+                <ul className="text-sm text-muted-foreground space-y-2">
                   <li>• Submit support tickets</li>
                   <li>• Track ticket status</li>
                   <li>• Add notes and updates</li>
@@ -207,7 +209,7 @@ export default function HomePage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="text-sm text-gray-600 space-y-2">
+                <ul className="text-sm text-muted-foreground space-y-2">
                   <li>• View assigned tickets</li>
                   <li>• Update ticket status</li>
                   <li>• Add resolution notes</li>
@@ -227,7 +229,7 @@ export default function HomePage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="text-sm text-gray-600 space-y-2">
+                <ul className="text-sm text-muted-foreground space-y-2">
                   <li>• View all tickets</li>
                   <li>• Manage user roles</li>
                   <li>• Assign tickets</li>
@@ -272,7 +274,7 @@ export default function HomePage() {
               <Ticket className="h-6 w-6" />
               <span className="text-xl font-bold">TicketFlow</span>
             </div>
-            <div className="text-gray-400 text-sm">© 2024 TicketFlow. All rights reserved.</div>
+            <div className="text-gray-400 text-sm">© {new Date().getFullYear()} TicketFlow. All rights reserved.</div>
           </div>
         </div>
       </footer>

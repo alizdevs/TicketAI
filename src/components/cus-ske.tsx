@@ -5,12 +5,12 @@ import { Users, UserCheck,  } from "lucide-react"
 
 export default function CustomersTableSkeleton() {
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-muted/30 p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header Skeleton */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <Users className="w-8 h-8 text-gray-300" />
+            <Users className="w-8 h-8 text-muted-foreground" />
             <Skeleton className="h-9 w-64" />
           </div>
           <Skeleton className="h-5 w-80" />
@@ -20,8 +20,8 @@ export default function CustomersTableSkeleton() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">Total Customers</CardTitle>
-              <Users className="h-4 w-4 text-gray-300" />
+              <CardTitle className="text-sm font-medium text-muted-foreground">Total Customers</CardTitle>
+              <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <Skeleton className="h-8 w-12 mb-1" />
@@ -31,8 +31,8 @@ export default function CustomersTableSkeleton() {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">Buyers</CardTitle>
-              <UserCheck className="h-4 w-4 text-gray-300" />
+              <CardTitle className="text-sm font-medium text-muted-foreground">Buyers</CardTitle>
+              <UserCheck className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <Skeleton className="h-8 w-8 mb-1" />
@@ -47,7 +47,7 @@ export default function CustomersTableSkeleton() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Users className="w-5 h-5 text-gray-300" />
+              <Users className="w-5 h-5 text-muted-foreground" />
               <Skeleton className="h-6 w-32" />
             </CardTitle>
             <CardDescription>
@@ -69,7 +69,7 @@ export default function CustomersTableSkeleton() {
               <TableBody>
                 {/* Generate multiple skeleton rows */}
                 {Array.from({ length: 8 }).map((_, index) => (
-                  <TableRow key={index} className="hover:bg-gray-50">
+                  <TableRow key={index} className="hover:bg-muted/50">
                     {/* Customer Column */}
                     <TableCell>
                       <div className="flex items-center space-x-3">
@@ -115,7 +115,7 @@ export default function CustomersTableSkeleton() {
 
             {/* Loading indicator at bottom */}
             <div className="flex justify-center py-6 border-t">
-              <div className="flex items-center gap-2 text-gray-400">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <Skeleton className="h-5 w-5 rounded-full" />
                 <Skeleton className="h-4 w-32" />
               </div>

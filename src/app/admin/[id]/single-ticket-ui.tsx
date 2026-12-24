@@ -57,13 +57,13 @@ export default function SingleITicketPage({ userData: ticketData }: SingleITicke
 
   if (!ticketData) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
+      <div className="min-h-screen bg-muted/30 p-6">
         <div className="max-w-4xl mx-auto">
           <Card className="text-center py-12">
             <CardContent>
-              <Ticket className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <h2 className="text-xl font-semibold text-gray-900 mb-2">Ticket Not Found</h2>
-              <p className="text-gray-600 mb-4">The ticket you&apos;re looking for doesn&apos;t exist or has been removed.</p>
+              <Ticket className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+              <h2 className="text-xl font-semibold text-foreground mb-2">Ticket Not Found</h2>
+              <p className="text-muted-foreground mb-4">The ticket you&apos;re looking for doesn&apos;t exist or has been removed.</p>
               <Button asChild>
                 <Link href="/admin">
                   <ArrowLeft className="w-4 h-4 mr-2" />
@@ -114,7 +114,7 @@ export default function SingleITicketPage({ userData: ticketData }: SingleITicke
 
   const getPriorityBadge = (priority: $Enums.Priority) => {
     const variants = {
-      LOW: "text-gray-600 border-gray-600 bg-gray-50",
+      LOW: "text-muted-foreground border-muted-foreground bg-muted/30",
       MEDIUM: "text-blue-600 border-blue-600 bg-blue-50",
       HIGH: "text-orange-600 border-orange-600 bg-orange-50",
       URGENT: "text-red-600 border-red-600 bg-red-50",
@@ -155,12 +155,12 @@ export default function SingleITicketPage({ userData: ticketData }: SingleITicke
       case "REJECTED":
         return "border-l-red-500 bg-red-50"
       default:
-        return "border-l-gray-500 bg-gray-50"
+        return "border-l-gray-500 bg-muted/30"
     }
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-muted/30 p-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-6">
@@ -174,15 +174,15 @@ export default function SingleITicketPage({ userData: ticketData }: SingleITicke
           <div className="flex items-start justify-between">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-3 mb-2">
-                <Ticket className="w-6 h-6 text-gray-600" />
-                <span className="text-sm text-gray-500 font-mono">#{ticketData.id.slice(-8)}</span>
+                <Ticket className="w-6 h-6 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground font-mono">#{ticketData.id.slice(-8)}</span>
               </div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-3 break-words">{ticketData.title}</h1>
+              <h1 className="text-3xl font-bold text-foreground mb-3 break-words">{ticketData.title}</h1>
               <div className="flex items-center gap-3 flex-wrap">
                 {getStatusBadge(ticketData.status)}
                 {getPriorityBadge(ticketData.priority)}
                 {ticketData.category && (
-                  <Badge variant="outline" className="bg-gray-50">
+                  <Badge variant="outline" className="bg-muted/30">
                     <Tag className="w-3 h-3 mr-1" />
                     {ticketData.category}
                   </Badge>
@@ -216,7 +216,7 @@ export default function SingleITicketPage({ userData: ticketData }: SingleITicke
               </CardHeader>
               <CardContent>
                 <div className="prose prose-sm max-w-none">
-                  <p className="text-gray-700 leading-relaxed whitespace-pre-wrap break-words">{ticketData.description}</p>
+                  <p className="text-foreground leading-relaxed whitespace-pre-wrap break-words">{ticketData.description}</p>
                 </div>
               </CardContent>
             </Card>
@@ -255,7 +255,7 @@ export default function SingleITicketPage({ userData: ticketData }: SingleITicke
                 </CardHeader>
                 <CardContent>
                   <div className="prose prose-sm max-w-none">
-                    <p className="text-gray-700 leading-relaxed whitespace-pre-wrap break-words">{ticketData.notes}</p>
+                    <p className="text-foreground leading-relaxed whitespace-pre-wrap break-words">{ticketData.notes}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -271,23 +271,23 @@ export default function SingleITicketPage({ userData: ticketData }: SingleITicke
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Status</Label>
+                  <Label className="text-sm font-medium text-muted-foreground">Status</Label>
                   <div className="mt-1">{getStatusBadge(ticketData.status)}</div>
                 </div>
 
                 <Separator />
 
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Priority</Label>
+                  <Label className="text-sm font-medium text-muted-foreground">Priority</Label>
                   <div className="mt-1">{getPriorityBadge(ticketData.priority)}</div>
                 </div>
 
                 <Separator />
 
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Category</Label>
+                  <Label className="text-sm font-medium text-muted-foreground">Category</Label>
                   <div className="mt-1">
-                    <Badge variant="outline" className="bg-gray-50">
+                    <Badge variant="outline" className="bg-muted/30">
                       {ticketData.category || "No category"}
                     </Badge>
                   </div>
@@ -296,26 +296,26 @@ export default function SingleITicketPage({ userData: ticketData }: SingleITicke
                 <Separator />
 
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Created</Label>
-                  <div className="mt-1 text-sm text-gray-900">
+                  <Label className="text-sm font-medium text-muted-foreground">Created</Label>
+                  <div className="mt-1 text-sm text-foreground">
                     <div className="flex items-center gap-1">
                       <Calendar className="w-4 h-4" />
                       {new Date(ticketData.createdAt).toLocaleDateString()}
                     </div>
-                    <div className="text-xs text-gray-500 mt-1">
+                    <div className="text-xs text-muted-foreground mt-1">
                       {new Date(ticketData.createdAt).toLocaleTimeString()}
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Last Updated</Label>
-                  <div className="mt-1 text-sm text-gray-900">
+                  <Label className="text-sm font-medium text-muted-foreground">Last Updated</Label>
+                  <div className="mt-1 text-sm text-foreground">
                     <div className="flex items-center gap-1">
                       <Calendar className="w-4 h-4" />
                       {new Date(ticketData.updatedAt).toLocaleDateString()}
                     </div>
-                    <div className="text-xs text-gray-500 mt-1">
+                    <div className="text-xs text-muted-foreground mt-1">
                       {new Date(ticketData.updatedAt).toLocaleTimeString()}
                     </div>
                   </div>
@@ -334,9 +334,9 @@ export default function SingleITicketPage({ userData: ticketData }: SingleITicke
               <CardContent>
                 <div className="space-y-3">
                   <div>
-                    <div className="font-medium text-gray-900">{ticketData.createdByName || "Unknown User"}</div>
+                    <div className="font-medium text-foreground">{ticketData.createdByName || "Unknown User"}</div>
                     {ticketData.createdByEmail && (
-                      <div className="flex items-center gap-1 text-sm text-gray-600 mt-1 break-all">
+                      <div className="flex items-center gap-1 text-sm text-muted-foreground mt-1 break-all">
                         <Mail className="w-3 h-3 shrink-0" />
                         {ticketData.createdByEmail}
                       </div>
@@ -359,13 +359,13 @@ export default function SingleITicketPage({ userData: ticketData }: SingleITicke
                 {ticketData.assignedToId ? (
                   <div className="space-y-3">
                     <div>
-                      <Label className="text-sm font-medium text-gray-600">Assigned To</Label>
+                      <Label className="text-sm font-medium text-muted-foreground">Assigned To</Label>
                       <div className="mt-1">
-                        <div className="font-medium text-gray-900">
+                        <div className="font-medium text-foreground">
                           {ticketData.assignedToName || "Unknown Assignee"}
                         </div>
                         {ticketData.assignedToEmail && (
-                          <div className="flex items-center gap-1 text-sm text-gray-600 mt-1 break-all">
+                          <div className="flex items-center gap-1 text-sm text-muted-foreground mt-1 break-all">
                             <Mail className="w-3 h-3 shrink-0" />
                             {ticketData.assignedToEmail}
                           </div>
@@ -376,8 +376,8 @@ export default function SingleITicketPage({ userData: ticketData }: SingleITicke
                   </div>
                 ) : (
                   <div className="text-center py-4">
-                    <Users className="w-8 h-8 text-gray-300 mx-auto mb-2" />
-                    <p className="text-sm text-gray-500">Not assigned yet</p>
+                    <Users className="w-8 h-8 text-muted-foreground mx-auto mb-2" />
+                    <p className="text-sm text-muted-foreground">Not assigned yet</p>
                   </div>
                 )}
               </CardContent>
